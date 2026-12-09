@@ -1,6 +1,6 @@
 ---
 name: showtime-project-demo
-description: Create or finish project demos with real Showtime webpage recordings, Remotion intro/outro bookends, narration, subtitles, and optional background music. Use for project introduction videos, bilingual demos, 项目演示视频及其贴片、配音、配乐, or adding sound to an existing demo MP4.
+description: "Produce Showtime project demos with Remotion bookends, narration, subtitles, and music (项目演示视频、配音、配乐或加音轨)."
 ---
 
 # Showtime project demo

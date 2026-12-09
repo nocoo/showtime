@@ -1,6 +1,6 @@
 ---
 name: showtime
-description: Design webpage films in the Showtime macOS app, then rehearse and record JSON scripts through its CLI or MCP tools. Use for page inspection, camera and React animation overlays, visual previews, script authoring, partial playback, and MP4 export.
+description: "Design, rehearse, and record webpage films in Showtime via CLI or MCP: inspection, camera, overlays, and MP4 export."
 ---
 
 # Showtime
