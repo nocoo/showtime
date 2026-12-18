@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-18
+
+- Bump `nocoo/base-ci` actions to `v2026.27` (`a8a318475855`).
+
 ## [1.5.0] - 2026-09-11
 
 - Add transparent HTML/React animation overlays driven by the CLI/MCP `overlay` action, with source loading, props, frame callbacks, timed hiding, setup preloading, and parallel tracks. Preserve native webpage clicks and keyboard focus; composite the same layer in previews, PNGs, and full-resolution MP4s. Include a bundled-React example, authoring guides, and native/video integration checks.
