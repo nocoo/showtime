@@ -7,4 +7,5 @@ sh -n "$SHOWTIME_ROOT/scripts/showtime"
 swift run --package-path "$SHOWTIME_ROOT" ShowtimeChecks
 python3 -m py_compile "$SHOWTIME_ROOT"/scripts/*.py
 python3 "$SHOWTIME_ROOT/scripts/test_guides.py"
-node --check "$SHOWTIME_ROOT/Sources/Showtime/Resources/Demo/app.js"
+bun check --no-script "$SHOWTIME_ROOT/Sources/Showtime/Resources/Demo/app.js" "$SHOWTIME_ROOT/examples/overlay-react/like.jsx"
+bun lint --no-script --max-warnings=0 "$SHOWTIME_ROOT/Sources/Showtime/Resources/Demo/app.js" "$SHOWTIME_ROOT/examples/overlay-react/like.jsx"

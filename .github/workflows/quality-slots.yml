@@ -51,8 +51,12 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/version.py check
-          node --check Sources/Showtime/Resources/Demo/app.js
           swift build --package-path .
+      - name: Check JS/JSX with Bun
+        uses: nocoo/base-ci/.github/actions/bun-check@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
+        with:
+          install-deps: "false"
+          args: "Sources/Showtime/Resources/Demo/app.js examples/overlay-react/like.jsx"
       - name: Record SHA
         id: record-sha
         if: always()
@@ -96,6 +100,11 @@ jobs:
           set -euo pipefail
           swiftlint lint --strict Sources Tests
           python3 -m py_compile scripts/*.py
+      - name: Lint JS/JSX with Bun
+        uses: nocoo/base-ci/.github/actions/bun-lint-fmt@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
+        with:
+          format: "false"
+          lint-args: "Sources/Showtime/Resources/Demo/app.js examples/overlay-react/like.jsx"
       - name: Record SHA
         id: record-sha
         if: always()
@@ -113,7 +122,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/lint-workflows@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/lint-workflows@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
       - name: Record SHA
         id: record-sha
         if: always()
@@ -132,7 +141,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 1
-      - uses: nocoo/base-ci/.github/actions/scan-secrets@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/scan-secrets@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
       - name: Record SHA
         id: record-sha
         if: always()
@@ -150,7 +159,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: nocoo/base-ci/.github/actions/scan-dependencies@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+      - uses: nocoo/base-ci/.github/actions/scan-dependencies@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
           lockfiles: "examples/overlay-react/bun.lock"
       - name: Record SHA
@@ -197,7 +206,7 @@ jobs:
           key: ${{ runner.os }}-swift-release-arm64-v1-${{ hashFiles('Package.swift', 'Sources/**') }}
           restore-keys: ${{ runner.os }}-swift-release-arm64-v1-
       - name: Configure test environment
-        uses: nocoo/base-ci/.github/actions/configure-env@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/configure-env@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
           env-json: '{"CODE_SIGN_IDENTITY": "-", "SHOWTIME_ARCH": "arm64"}'
       - name: B1 release build
@@ -315,7 +324,7 @@ jobs:
       tested-sha: ${{ steps.gate.outputs.tested-sha }}
     steps:
       - id: gate
-        uses: nocoo/base-ci/.github/actions/z1-gate@a8a318475855b73cf5bdb642ddacb6d5dad5670c # v2026.27
+        uses: nocoo/base-ci/.github/actions/z1-gate@38ddab065c72a86abb85ebf9d88404fc95e257aa # v2026.29
         with:
           needs-json: ${{ toJSON(needs) }}
           expected-sha: ${{ github.sha }}

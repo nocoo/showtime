@@ -140,7 +140,7 @@ AI Director 的 **Copy instructions for your agent** 一键复制创意简报、
 
 ## 开发
 
-Swift Package Manager 管理构建；根目录 `package.json` 仅保存版本和快捷命令，无需安装 Node 依赖。除安装环境外，运行测试还需要 Node.js，用于内置网站 JavaScript 的语法检查。
+Swift Package Manager 管理构建；根目录 `package.json` 仅保存版本和快捷命令，无需安装 Node 依赖。除安装环境外，运行测试还需要 Bun 1.5，用于示例 JS/JSX 检查。
 
 | 命令 | 用途 |
 | --- | --- |

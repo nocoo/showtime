@@ -135,7 +135,7 @@ Playback resets visual effects and runs `setup` before every selected range, out
 
 ## Development
 
-Swift Package Manager builds the project. Root `package.json` only stores version metadata and shortcuts; no Node dependency installation is needed. In addition to the installation requirements, tests need Node.js to check the bundled website's JavaScript syntax.
+Swift Package Manager builds the project. Root `package.json` only stores version metadata and shortcuts; no Node dependency installation is needed. In addition to the installation requirements, tests need Bun 1.5 to check the bundled website and React overlay scripts.
 
 | Command | Purpose |
 | --- | --- |

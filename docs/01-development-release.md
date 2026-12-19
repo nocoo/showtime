@@ -30,7 +30,7 @@ Detailed project constraints and procedures. The root [AGENTS.md](../AGENTS.md) 
 
 ## 开发与构建
 
-需要 macOS 14+、Swift 6 工具链（Xcode 或 Command Line Tools）、Python 3、Node（仅检查示例网页脚本）。视频验收需要 FFmpeg；发布需要 `gh`、`notarytool`、签名身份与公证配置。GUI App 不需要用户安装这些开发工具；CLI / MCP 使用 Python 3。
+需要 macOS 14+、Swift 6 工具链（Xcode 或 Command Line Tools）、Python 3、Bun 1.5（检查示例 JS/JSX 脚本与构建 React 示例）。视频验收需要 FFmpeg；发布需要 `gh`、`notarytool`、签名身份与公证配置。GUI App 不需要用户安装这些开发工具；CLI / MCP 使用 Python 3。
 
 ```sh
 scripts/test.sh
@@ -54,7 +54,7 @@ SHOWTIME_ARCH=universal scripts/build.sh release
 
 | 检查 | 命令 / 内容 | 时机 |
 | --- | --- | --- |
-| 核心与静态检查 | `scripts/test.sh`：版本一致性、Swift 检查、构建脚本语法、Python 编译、示例 JS 语法 | 每次相关修改、CI |
+| 核心与静态检查 | `scripts/test.sh`：版本一致性、Swift 检查、构建脚本语法、Python 编译、示例 JS/JSX 检查 | 每次相关修改、CI |
 | 启动与旧偏好迁移 | `python3 scripts/test_startup.py --app dist/Showtime.app --output-dir artifacts/startup-check`：旧网址偏好清理、Orbit 首屏、原生点击、访问其他网页后重启 | 启动逻辑变化、发布验收 |
 | 设计与脚本流程 | `python3 scripts/test_workflow.py --output-dir artifacts/workflow-check`：共享语法、字幕预览、setup、范围、状态、Orbit 收入与项目章节排练、完整发布演示、镜像输入及部分 MP4 | CLI、MCP、导演与效果变化 |
 | 透明动画层 | 先在 `examples/overlay-react` 构建示例，再运行 `python3 scripts/test_overlay.py --output-dir artifacts/overlay-check`：原生点击穿透、焦点、React、帧时钟、错误与取消、1080p/4K/部分 MP4 | overlay、WebView 输入隔离与合成变化 |
